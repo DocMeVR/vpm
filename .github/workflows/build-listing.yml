@@ -33,11 +33,13 @@ jobs:
       - name: Checkout Local Repository
         uses: actions/checkout@v4
 
-      # The listing tool is a .NET 6 app; the runner image does not always carry that runtime.
-      - name: Install .NET 6
+      # The listing tool builds for .NET 6 and .NET 8; the runner image does not always carry those runtimes.
+      - name: Install .NET 6 and 8
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 6.0.x
+          dotnet-version: |
+            6.0.x
+            8.0.x
 
       - name: Checkout Automation Repository
         uses: actions/checkout@v4
